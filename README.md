@@ -1,9 +1,8 @@
 # Guohao He — Academic Homepage
 
-个人学术主页。版式结构沿用单栏学术页（居中姓名、简介、News、Research、Awards、Service、Teaching），
-视觉体系借鉴 [xiaoxueleng00.github.io](https://xiaoxueleng00.github.io)（Trebuchet MS 字体、青色系配色、
-时间线样式的列表、编号卡片、胶囊徽章、sticky 顶栏），交互沿用 [hongyilin6.github.io](https://hongyilin6.github.io) 风格的
-论文首图 / 主题筛选，并叠加灯箱与轮播组件。
+个人学术主页。单栏学术页结构（居中姓名、简介、News、Research、Awards、Service、Teaching），
+采用 Trebuchet MS 系统字体与青色系配色，由时间线样式的列表、编号卡片、胶囊徽章和 sticky 顶栏组成，
+论文列表带首图缩略图、主题筛选、灯箱与轮播组件。
 纯静态站点（HTML + CSS + 原生 JS，无构建步骤），GitHub Pages 可直接从分支根目录发布。
 
 ## 设计参数
@@ -22,7 +21,7 @@
 | Research 切换 | 标题行为 `Research ( Show Selected (6) / Show All by Date (10) )`，激活项加粗并下划线 |
 | 主题标签 | 胶囊按钮（圆角 999px），左侧色点；激活时实心主题色 + 白字 |
 | 在研项目 | 展示 2 项，编号卡片（左侧 3px 青条、26px 圆形序号徽章，hover 阴影 + 左条变石板蓝） |
-| Selected Awards | 格式与 hongyilin6 一致：`年份 奖项, 授予机构 (top x%)`，共 10 条 |
+| Selected Awards | `年份 奖项, 授予机构 (top x%)`，共 10 条 |
 | 论文卡片 | 浅底 `#f6fafc` + 左 3px 青条 + 24px 圆形序号；两列网格 250px + 1fr，间距 18px，padding 14/18/14/46 |
 | 论文首图 | 250px 卡片（16:9 白底、圆角 5px），图片 `object-fit: contain`；hover 上浮 2px + 图片放大 1.05× + 右下角放大镜提示 |
 | 论文标题 | 1.08em / 600，`#3f5b7a`，hover 变深青并加下划线 |
