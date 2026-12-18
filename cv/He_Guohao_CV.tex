@@ -64,6 +64,9 @@
 % 导致 "Beijing" 无法被搜索或复制粘贴。此宏用零宽 kern 断开该连字：
 % 视觉上没有任何差异，文本层则恢复为正常的 "ij"。
 \newcommand{\ijbreak}{\kern0pt}
+% 头部无降部文字（ResearchGate / Personal Website）的下划线略微下沉 1.4pt：
+% 参照 Hongyi Lin CV，让这两条线与邮箱下划线的高度差不那么突兀。
+\newcommand{\cvdepth}{\vphantom{\rule[-1.4pt]{0pt}{1.4pt}}}
 % ---------------------------------------------------------------- 占位符
 \newcommand{\todo}[1]{\textcolor{todoRed}{\textbf{\textlangle #1\textrangle}}}
 
@@ -133,9 +136,9 @@
   {\normalsize
     \href{mailto:guohao_he@163.com}{\underline{guohao\_he@163.com}}
     \enspace\textcolor{navy}{|}\enspace
-    \href{https://www.researchgate.net/profile/Guohao-He-2}{\underline{ResearchGate}}
+    \href{https://www.researchgate.net/profile/Guohao-He-2}{\underline{ResearchGate\cvdepth}}
     \enspace\textcolor{navy}{|}\enspace
-    \href{https://leohe921.github.io/}{\underline{Personal Website}}
+    \href{https://leohe921.github.io/}{\underline{Personal Website\cvdepth}}
     \par}
   \vspace{1pt}
   {\normalsize Tel: +86 13227263766\par}
@@ -151,7 +154,7 @@
 \textbf{M.Ed. in Mathematics Education, with Honors}\rdate{2022 — 2025}\\
 Minzu University of China (MUC), Bei\ijbreak jing, China\rdate{Advisor: Prof. Aoxue Su}
 \begin{itemize}
-  \item GPA: 94.6 / 100 \textbar\ Rank: 1 / 17.
+  \item GPA: 94.6 / 100 \textbar\ Rank: 1 / 17
 \end{itemize}
 
 \textbf{B.S. in Mathematics, with Honors}\rdate{2018 — 2022}\\
