@@ -1,0 +1,386 @@
+% !TEX program = xelatex
+% =====================================================================
+%  Guohao He — Academic CV
+%  版式参照 Hongyi Lin CV (hongyilin6.github.io/Hongyi_Lin_CV.pdf)：
+%    - 主字体 TeX Gyre Pagella (Palatino 家族)
+%    - 强调色 Navy #1F497D (超链接 / 斜体小标题)
+%    - A4 / 页边距 20mm / 12pt 粗体大写节标题 + 全宽细横线
+%    - 悬挂缩进文献列表 [J1] / 圆点荣誉列表 / Page X of Y 页脚
+%    - 纯英文，与参考版式完全一致
+%
+%  编译： xelatex He_Guohao_CV.tex   (连续编译两次以生成总页数)
+%
+%  【占位符】已全部替换，可直接使用
+% =====================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------- 字体
+\usepackage{fontspec}
+\IfFileExists{fonts/TeXGyrePagellaX-Regular.otf}{%
+  \setmainfont{TeXGyrePagellaX-Regular.otf}[
+    Path          = fonts/,
+    BoldFont       = TeXGyrePagellaX-Bold.otf,
+    ItalicFont     = TeXGyrePagellaX-Italic.otf,
+    BoldItalicFont = TeXGyrePagellaX-BoldItalic.otf
+  ]
+}{%
+  \setmainfont{TeXGyrePagellaX-Regular.otf}[
+    BoldFont       = TeXGyrePagellaX-Bold.otf,
+    ItalicFont     = TeXGyrePagellaX-Italic.otf,
+    BoldItalicFont = TeXGyrePagellaX-BoldItalic.otf
+  ]
+}
+
+% ---------------------------------------------------------------- 版面
+\usepackage[
+  a4paper,
+  left=20mm, right=20mm,
+  top=16mm, bottom=18mm,
+  footskip=11mm
+]{geometry}
+
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{microtype}
+\usepackage[colorlinks=true,urlcolor=navy,linkcolor=navy]{hyperref}
+\urlstyle{same}
+
+% 与参考版式一致：正文一律顶格，无首行缩进
+\setlength{\parindent}{0pt}
+% 长单词/长链接的应急伸展空间
+\emergencystretch=2em
+
+% ---------------------------------------------------------------- 颜色
+\definecolor{navy}{RGB}{31,73,125}       % 0.122 0.286 0.49
+\definecolor{softgray}{RGB}{92,92,92}
+\definecolor{todoRed}{RGB}{190,32,32}
+
+% ---------------------------------------------------------------- 连字修正
+% TeX Gyre Pagella 的 "ij" 连字在 PDF 文本层会被映射为 U+0133（ĳ），
+% 导致 "Beijing" 无法被搜索或复制粘贴。此宏用零宽 kern 断开该连字：
+% 视觉上没有任何差异，文本层则恢复为正常的 "ij"。
+\newcommand{\ijbreak}{\kern0pt}
+% ---------------------------------------------------------------- 占位符
+\newcommand{\todo}[1]{\textcolor{todoRed}{\textbf{\textlangle #1\textrangle}}}
+
+% ---------------------------------------------------------------- 节标题
+% 复刻参考样式：12pt 粗体 + 全宽细横线
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{1.9ex plus .6ex minus .3ex}%
+  {\noindent\large\bfseries #1\par}%
+  \nobreak\vspace{0.22ex}%
+  \hrule height 0.7pt\relax
+  \nobreak\vspace{0.62ex plus .2ex}%
+}
+
+% ---------------------------------------------------------------- 列表样式
+\setlist[itemize,1]{label={-}, leftmargin=1.5em, labelsep=0.5em,
+  itemsep=0.12em, topsep=0.25em, parsep=0pt, partopsep=0pt}
+
+\newlist{pubs}{itemize}{1}
+\setlist[pubs]{label={}, leftmargin=3.15em, labelwidth=2.55em, labelsep=0.6em,
+  itemindent=0pt, align=left, itemsep=0.30em, topsep=0.22em, parsep=0pt,
+  partopsep=0pt}
+
+% 荣誉列表：项目符号 + 描述（自动换行）+ 右对齐年份
+% 说明：tabularx 必须直接出现在源文件中，不能包在自定义环境里
+\newcommand{\arow}[2]{\textbullet & #1 & #2\\}
+\newcommand{\awardtable}{%
+  \begin{tabularx}{\linewidth}{@{}p{0.95em}@{}X@{\quad}r@{}}}
+
+% ---------------------------------------------------------------- 辅助命令
+\newcommand{\plabel}[1]{\makebox[2.55em][l]{[#1]}}
+\newcommand{\au}[1]{\textbf{#1}}
+\newcommand{\subhead}[1]{%
+  \par\vspace{0.35em}%
+  \noindent{\color{navy}\itshape #1}\par\nobreak\vspace{0.25em}%
+}
+\newcommand{\rdate}[1]{\hfill\mbox{#1}}
+% 期刊评价标签（次级信息）
+\newcommand{\tg}[1]{{\small\color{softgray}#1}}
+% DOI 超链接（\urlstyle{same} 使其保持衬线字形并可断行）
+\newcommand{\doi}[1]{{\small\color{navy}\url{https://doi.org/#1}}}
+% 经历条目 —— 复刻参考版式的三段结构：
+%   ① 粗体标题
+%   ② 角色 / 单位  ······························ 右对齐日期
+%   ③ 斜体补充说明
+\newcommand{\cventry}[4]{%
+  \par\noindent\textbf{#1}\par
+  \noindent #2\hfill\mbox{#3}\par
+  \noindent\textit{#4}\par\vspace{0.42em}%
+}
+
+% ---------------------------------------------------------------- 页脚
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\small Page \thepage\ of \pageref{LastPage}}
+
+\begin{document}
+
+% =====================================================================
+%  Masthead
+% =====================================================================
+\begin{center}
+  {\LARGE\bfseries Guohao He\par}
+  \vspace{1pt}
+  \vspace{2pt}
+  {\normalsize
+    \href{mailto:guohao_he@163.com}{\underline{guohao\_he@163.com}}
+    \enspace\textcolor{navy}{|}\enspace
+    \href{https://orcid.org/0009-0009-3902-3166}{\underline{ORCID 0009-0009-3902-3166}}
+    \enspace\textcolor{navy}{|}\enspace
+    \href{https://www.researchgate.net/profile/Guohao-He-2}{\underline{ResearchGate}}
+    \par}
+  \vspace{1pt}
+  {\normalsize Tel: +86 13227263766\par}
+\end{center}
+
+\vspace{2pt}
+
+% =====================================================================
+%  EDUCATION
+% =====================================================================
+\cvsection{EDUCATION}
+
+\textbf{M.Ed. in Mathematics Education, with Honors}\rdate{2022 — 2025}\\
+Minzu University of China (MUC), Bei\ijbreak jing, China\rdate{Advisor: Prof. Aoxue Su}
+\begin{itemize}
+  \item GPA: 94.6 / 100 \textbar\ Rank: 1 / 17.
+\end{itemize}
+
+\textbf{B.S. in Mathematics, with Honors}\rdate{2018 — 2022}\\
+Hubei Normal University (HBNU), Huangshi, China
+\begin{itemize}
+  \item GPA: 90.64 / 100 \textbar\ Rank: 1 / 223.
+\end{itemize}
+
+% =====================================================================
+%  RESEARCH PROFILE
+% =====================================================================
+\cvsection{RESEARCH PROFILE}
+
+My research centers on \textbf{mathematics education psychology}. I examine how cognitive and motivational processes---metacognition, growth and failure mindset, and self-efficacy---shape students' mathematical achievement and modeling competency, integrating longitudinal panel designs, cross-lagged analyses, meta-analysis, and psychometric network analysis. My work also extends to \textbf{generative AI in mathematics education}.
+
+\textbf{Research interests:} Mathematics Learning and Cognition; Mathematical Modeling Competency; Growth and Failure Mindset; Metacognition and Self-Regulated Learning; Generative AI in Mathematics Education.
+
+% =====================================================================
+%  PUBLICATIONS
+% =====================================================================
+\cvsection{PUBLICATIONS}
+
+{\small Note: *\ indicates co-first author; \# indicates corresponding author.\par}
+
+\subhead{First or Corresponding Author \quad Journal Articles (N = 6)}
+
+\begin{pubs}
+\item[\plabel{J1}]
+\au{He, G.}, Lin, H., Leng, X., \& Su, A. (2026).
+How to evaluate students' mathematical modeling competencies: Construction and verification of a new evaluation framework for mathematical modeling competencies.
+\textit{Current Psychology}, 45(14), 1254.
+\doi{10.1007/s12144-026-09769-0}
+\tg{(SSCI, Q2; IF = 2.7)}
+
+\item[\plabel{J2}]
+Lin, H., \au{He, G.}\textsuperscript{*\#}, Zheng, H., \& Ai, J. (2025).
+What makes Chinese adolescents glued to their smartphones? Using network analysis and three-wave longitudinal analysis to assess how adverse childhood experiences influence smartphone addiction.
+\textit{Computers in Human Behavior}, 163, 108484.
+\doi{10.1016/j.chb.2024.108484}
+\tg{(SSCI, Q1; IF = 9.0)}
+
+\item[\plabel{J3}]
+Lin, H., Wang, Y., \au{He, G.}\textsuperscript{*}, Li, J., \& Zheng, H. (2025).
+The effect of school-based group counseling on Chinese mainland adolescents' mental health and academic functioning: A meta-analysis of controlled studies.
+\textit{Journal of Counseling Psychology}, 72(4), 416--431.
+\doi{10.1037/cou0000789}
+\tg{(SSCI, Q1; IF = 3.8)}
+
+\item[\plabel{J4}]
+\au{He, G.}, Chen, S., Lin, H., \& Su, A. (2024).
+The association between initial metacognition and subsequent academic achievement: A meta-analysis of longitudinal studies.
+\textit{Educational Psychology Review}, 36(3), 81.
+\doi{10.1007/s10648-024-09922-w}
+\tg{(SSCI, Q1; IF = 10.1)}
+
+\item[\plabel{J5}]
+\au{He, G.}, Lin, H., \& Su, A. (2024).
+Longitudinal and reciprocal links between metacognition, mathematical modeling competencies, and mathematics achievement in grades 7--8: A cross-lagged panel analysis.
+\textit{Metacognition and Learning}, 19(3), 967--995.
+\doi{10.1007/s11409-024-09397-8}
+\tg{(SSCI, Q1; IF = 3.9)}
+
+\item[\plabel{J6}]
+\au{He, G.}, Hua, T., Liang, F., \& Su, A. (2024).
+Can growth mindset always promote students' math achievement? Perspectives from Chinese university students.
+\textit{Psychology in the Schools}, 61(10), 3926--3941.
+\doi{10.1002/pits.23264}
+\tg{(SSCI, Q3; IF = 2.0; \textcolor{softgray}{\textbf{Top 10 cited article in 2024}})}
+\end{pubs}
+
+\subhead{Other Authors \quad Journal Articles (N = 3)}
+
+\begin{pubs}
+\item[\plabel{J7}]
+Lin, H., Ding, J., Leng, X., \au{He, G.}, Li, Y., \& Zheng, H. (2026).
+Reciprocal relationships between perceived teachers' moral grandstanding, self-esteem, and rumination among Chinese primary school students: An RI-CLPM study.
+\textit{Journal of Youth and Adolescence}, 55(9), 2274--2289.
+\doi{10.1007/s10964-026-02381-2}
+\tg{(SSCI, Q1; IF = 4.5)}
+
+\item[\plabel{J8}]
+Wang, Y., Leng, X., \au{He, G.}, \& Lin, H. (2026).
+When labels matter more: Behavioral and eye-tracking evidence on aesthetic judgment of AI-generated and human-created paintings by lay viewers.
+\textit{Empirical Studies of the Arts}, 45(1), 348--383.
+\doi{10.1177/02762374261441560}
+\tg{(AHCI, SSCI, Q3; IF = 1.42)}
+
+\item[\plabel{J9}]
+Su, A., \& \au{He, G.} (2024).
+The effects of parents' failure beliefs on children's math achievement: Children's math self-efficacy, responses to failure and intelligence mindset as mediators.
+\textit{European Journal of Psychology of Education}, 39(3), 3011--3028.
+\doi{10.1007/s10212-024-00833-6}
+\tg{(SSCI, Q2; IF = 3.0)}
+\end{pubs}
+
+\subhead{Chinese-Language Journal Articles (N = 1)}
+
+\begin{pubs}
+\item[\plabel{J10}]
+\au{He, G.}, \& Su, A. (2024).
+Mathematical modeling competency research in primary and secondary schools at home and abroad in the recent 20 years: Retrospect and prospect.
+\textit{Mathematical Modeling and Its Applications}, 13(1), 1--9.
+\doi{10.19943/j.2095-3070.jmmia.2024.01.01}
+\tg{(RCCSE-2023, A-)}
+\end{pubs}
+
+\subhead{Manuscripts Under Review (N = 1)}
+
+\begin{pubs}
+\item[\plabel{U1}]
+Lin, H., \au{He, G.}\textsuperscript{\#}, \& Zheng, H.\textsuperscript{\#}.
+Pray for my manuscript: A qualitative study on “welcoming tenderhearted reviewers and editors” on online platforms.
+\textit{Under review.}
+\end{pubs}
+
+\subhead{Manuscripts in Preparation (N = 3)}
+
+\begin{pubs}
+\item[\plabel{M1}]
+\au{He, G.}, \& Leng, X.
+Congruence and incongruence in students' and parents' growth and failure mindset: Using response surface analysis to examine links with students' math achievement.
+\textit{Completed.}
+
+\item[\plabel{M2}]
+\au{He, G.}, Leng, X., \& Lin, H.
+Beyond the individual student: Differential impact of family mindset-involvement profiles on students' math achievement.
+\textit{Completed.}
+
+\item[\plabel{M3}]
+\au{He, G.}, Leng, X., Chen, S., et al.
+A meta-analysis on parents' growth mindset.
+\textit{In process.}
+\end{pubs}
+
+% =====================================================================
+%  CONFERENCE PRESENTATIONS
+% =====================================================================
+\cvsection{CONFERENCE PRESENTATIONS}
+
+\begin{pubs}
+\item[\plabel{C1}]
+Su, A., \& \au{He, G.} (2024, November).
+The effects of parents' failure beliefs on children's math achievement: The role of children's math self-efficacy, responses to failure and intelligence mindset.
+\textit{2024 Annual Conference of the Chinese Society of Mathematics Education}, Haikou, Hainan, China.
+
+\item[\plabel{C2}]
+\au{He, G.}, \& Su, A. (2023, November).
+Research on evaluation of mathematical modeling competencies among middle school students.
+\textit{2023 Annual Conference of the Chinese Society of Mathematics Education}, Nanjing, Jiangsu, China.
+\end{pubs}
+
+% =====================================================================
+%  AWARDS AND HONORS
+% =====================================================================
+\cvsection{AWARDS AND HONORS}
+
+\subhead{Received at Minzu University of China}
+
+\awardtable
+\arow{\textbf{Outstanding Graduates of Bei\ijbreak jing City}, Bei\ijbreak jing Municipal Education Commission}{2025}
+\arow{\textbf{Outstanding Graduate of Minzu University of China}}{2025}
+\arow{\textbf{Representative of the National Scholarship for Graduate Students} (National Secondary Selection: 50 Master's Candidates Nationwide)}{2025}
+\arow{\textbf{National Scholarship}, Ministry of Education of China}{2024}
+\arow{\textbf{The Geru Zheng Grand Prize Scholarship}}{2024}
+\arow{\textbf{National Post-Graduate Mathematical Contest in Modeling} (Second Prize)}{2023}
+\arow{\textbf{Grand Prize Scholarship}}{2023}
+\end{tabularx}\par\vspace{0.25em}
+
+\subhead{Received at Hubei Normal University}
+
+\awardtable
+\arow{\textbf{Outstanding Graduates of Huangshi City}, Huangshi Municipal Education Bureau}{2022}
+\arow{\textbf{Outstanding Graduate of Hubei Normal University}}{2022}
+\arow{\textbf{National Scholarship}, Ministry of Education of China}{2021}
+\arow{\textbf{Top Ten Academic Role Models of the School}}{2021}
+\arow{\textbf{The Chinese Mathematics Competitions for College Students} (First Prize)}{2021}
+\arow{\textbf{China Undergraduate Mathematical Contest in Modeling} (Third Prize)}{2020}
+\arow{\textbf{First Class Scholarship}}{2019, 2020, 2021}
+\arow{\textbf{“Qingci Lake” Scholarship} (Outstanding Achievement Award in Mathematics Specialized Courses)}{2018}
+\end{tabularx}\par\vspace{0.25em}
+
+% =====================================================================
+%  RESEARCH GRANTS
+% =====================================================================
+\cvsection{RESEARCH GRANTS}
+
+\cventry{Evaluation of Mathematical Modeling Competency among Chinese Middle School Students}
+{Graduate Student Innovation Research Project (SZKY2023073)}
+{2023 — 2024}
+{Principal Investigator \textbar\ Minzu University of China \textbar\ RMB 5,000}
+
+% =====================================================================
+%  RESEARCH EXPERIENCE
+% =====================================================================
+\cvsection{RESEARCH EXPERIENCE}
+
+\cventry{Graduate Research Assistant, Mathematics Education Research Team}
+{Minzu University of China (MUC), Bei\ijbreak jing, China}
+{2022 — 2025}
+{PI: Prof. Aoxue Su}
+
+% =====================================================================
+%  TEACHING EXPERIENCE
+% =====================================================================
+\cvsection{TEACHING EXPERIENCE}
+
+\cventry{Graduate Teaching Assistant, School of Science}
+{Minzu University of China (MUC)}
+{Spring 2023}
+{Advanced Mathematics II; Educational Measurement (Graduate Program) \textbar\ Instructor: Prof. Aoxue Su}
+
+% =====================================================================
+%  PROFESSIONAL EXPERIENCE
+% =====================================================================
+\cvsection{PROFESSIONAL EXPERIENCE}
+
+\cventry{Lecturer, Faculty of Mathematics and Science}
+{China Three Gorges University (CTGU)}
+{2025 — 2026}
+{Yichang, Hubei, China}
+
+% =====================================================================
+%  ACADEMIC SERVICE
+% =====================================================================
+\cvsection{ACADEMIC SERVICE}
+
+\begin{itemize}
+  \item \textbf{Journal Reviewer} (2023--present): Educational Psychology Review; Journal of Family Psychology; Journal of Community \& Applied Social Psychology; Child and Adolescent Psychiatry and Mental Health; Current Psychology; Scientific Reports; BMC Psychology; Humanities \& Social Sciences Communications.
+  \item \textbf{Professional Membership} (2023--present): Chinese Society of Mathematics Education; Hubei Provincial Society of Mathematics Education.
+\end{itemize}
+
+\end{document}
