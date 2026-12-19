@@ -246,6 +246,8 @@ section { margin-bottom: 36px; scroll-margin-top: 78px; }
 .quartile-tag.q3 { background: #e8a33d; }
 .quartile-tag.q4 { background: #9aa0a6; }
 .award-badge { display: inline-block; padding: .12em .7em; border-radius: 999px; background: #2f9e44; color: #fff; font-size: .82em; font-weight: 700; line-height: 1.45; white-space: nowrap; }
+.if-tag { display: inline-block; padding: .1em .6em; border-radius: 999px; background: #eef7fa; color: var(--teal-dark); border: 1px solid #b7dbe6; font-size: .8em; font-weight: 700; line-height: 1.45; white-space: nowrap; }
+.if-note { margin: .7em 0 0; font-size: .82em; color: var(--muted); }
 .venue-detail { color: #5c6f7d; }
 
 .publication-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4em .9em; margin-top: .45em; }
