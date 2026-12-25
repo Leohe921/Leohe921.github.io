@@ -21,7 +21,7 @@
     for (const event of ['keydown', 'wheel', 'touchstart', 'pointerdown']) {
       window.addEventListener(event, dismiss, { passive: true });
     }
-    window.setTimeout(dismiss, 2700);
+    window.setTimeout(dismiss, 3200);
   }
 
   // Keep the current section in view inside the horizontally scrollable header.

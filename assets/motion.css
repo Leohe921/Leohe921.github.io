@@ -10,18 +10,18 @@
     position: fixed; inset: 0; z-index: 120; display: grid; place-items: center;
     background: radial-gradient(ellipse at 28% 38%, #e7f9ff 0%, transparent 44%),
                 radial-gradient(ellipse at 69% 60%, #f7edff 0%, transparent 46%), #fff;
-    animation: curtain .55s 1.92s var(--glide) forwards;
+    animation: curtain .55s 2.22s var(--glide) forwards;
   }
-  .welcome svg { width: min(62vw, 386px); animation: lift 2.45s var(--glide) both; }
+  .welcome svg { width: min(62vw, 386px); animation: lift 2.75s var(--glide) both; }
   .welcome path {
     stroke-dasharray: 1 1; stroke-dashoffset: 1;
-    animation: write 1.45s .08s cubic-bezier(.34,.13,.36,.97) forwards;
+    animation: write 1.75s .08s cubic-bezier(.3,.14,.48,.96) forwards;
   }
   @keyframes write { to { stroke-dashoffset: 0; } }
   @keyframes lift {
     0% { opacity: 0; transform: translateY(14px) scale(.94); }
-    10%, 77% { opacity: 1; }
-    74% { transform: translateY(0) scale(1); }
+    10%, 80% { opacity: 1; }
+    78% { transform: translateY(0) scale(1); }
     100% { opacity: 0; transform: translateY(-18px) scale(1.045); }
   }
   @keyframes curtain { to { visibility: hidden; opacity: 0; } }
