@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Curriculum vitae · Guohao He</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #edf3f6; color: #2f445c; font: 15px -apple-system, BlinkMacSystemFont, Helvetica, sans-serif; }
+    header { position: sticky; top: 0; z-index: 1; background: #ffffffed; backdrop-filter: blur(16px); border-bottom: 1px solid #dce6eb; }
+    nav, .tools, a, button { display: flex; align-items: center; gap: 6px; }
+    nav { max-width: 944px; padding: 10px 12px; margin: auto; justify-content: space-between; }
+    a { text-decoration: none; color: #176d88; }
+    button, .download { border: none; background: #edf6fa; color: #176d88; border-radius: 40px; font: inherit; min-height: 38px; cursor: pointer; justify-content: center; }
+    button { width: 38px; font-size: 21px; }
+    button:disabled { opacity: .45; cursor: default; }
+    .download { background: #147c98; color: white; padding: 0 16px; font-size: 14px; }
+    a:hover, button:enabled:hover { filter: brightness(.9); }
+    a:focus-visible, button:focus-visible { outline: 2px solid #147c98; outline-offset: 2px; }
+    svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    main { overflow-x: auto; padding: 18px 12px; }
+    section { width: min(100%, 850px); margin: 0 auto; }
+    article { position: relative; box-shadow: 0 3px 14px #224c6014; background: white; }
+    article + article { margin-top: 16px; }
+    article img { display: block; width: 100%; height: auto; }
+    article a { position: absolute; border-radius: 2px; }
+    article a:hover { background: #1d9bc121; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    [hidden] { display: none; }
+    @media (max-width: 560px) {
+      main { padding: 8px 4px; }
+      nav { padding: 8px; }
+      .home span { display: none; }
+      .home { font-size: 14px; gap: 2px; }
+      .download { font-size: 13px; padding-inline: 11px; }
+    }
+    @media print {
+      @page { margin: 0; size: A4; }
+      header { display: none; }
+      main { padding: 0; overflow: visible; }
+      section { width: 100% !important; }
+      article { box-shadow: none; break-after: page; }
+      article + article { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="CV controls">
+      <a class="home" href="index.html#about"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Home<span>· Guohao He</span></a>
+      <div class="tools">
+        <button id="out" hidden aria-label="Zoom out">−</button>
+        <button id="in" hidden aria-label="Zoom in">+</button>
+        <a class="download" href="assets/cv.pdf" download="Guohao-He-CV.pdf">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download PDF
+        </a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <h1 class="sr-only">Guohao He · Curriculum vitae</h1>
+    <section>
+<!-- pages -->
+    </section>
+  </main>
+  <script>
+    const smaller = document.getElementById('out');
+    const larger = document.getElementById('in');
+    const pages = document.querySelector('section');
+    const pane = document.querySelector('main');
+    let zoom = 1;
+    function changeZoom(step) {
+      const rect = pages.getBoundingClientRect();
+      const focus = Math.max(0, innerHeight / 2 - rect.top);
+      const center = (innerWidth / 2 - rect.left) / rect.width;
+      zoom = Math.min(3, Math.max(1, zoom + step));
+      pages.style.width = 'min(' + (zoom * 100) + '%, ' + (850 * zoom) + 'px)';
+      pane.scrollLeft = pages.offsetWidth * center - pane.clientWidth / 2;
+      window.scrollBy(0, focus * (pages.offsetWidth / rect.width - 1));
+      smaller.disabled = zoom === 1;
+      larger.disabled = zoom === 3;
+    }
+    smaller.hidden = larger.hidden = false;
+    smaller.disabled = true;
+    smaller.onclick = () => changeZoom(-.5);
+    larger.onclick = () => changeZoom(.5);
+  </script>
+</body>
+</html>

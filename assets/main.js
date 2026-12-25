@@ -1,6 +1,106 @@
 (function () {
   'use strict';
 
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const ease = 'cubic-bezier(.22,.76,.17,1)';
+  const welcome = document.querySelector('.welcome');
+  const root = document.documentElement;
+  function dismiss() {
+    root.classList.remove('entering');
+    welcome.remove();
+    for (const event of ['keydown', 'wheel', 'touchstart', 'pointerdown']) {
+      window.removeEventListener(event, dismiss);
+    }
+  }
+  if (!root.classList.contains('entering') || reduced.matches) {
+    dismiss();
+  } else {
+    welcome.addEventListener('animationend', e => {
+      if (e.animationName === 'curtain') dismiss();
+    });
+    for (const event of ['keydown', 'wheel', 'touchstart', 'pointerdown']) {
+      window.addEventListener(event, dismiss, { passive: true });
+    }
+    window.setTimeout(dismiss, 2700);
+  }
+
+  // Keep the current section in view inside the horizontally scrollable header.
+  const bar = document.querySelector('.masthead__inner');
+  const nav = bar.querySelector('nav');
+  const links = Array.from(nav.querySelectorAll('a'));
+  const targets = links.map(link => document.querySelector(link.hash));
+  const marker = document.createElement('span');
+  marker.className = 'nav-track';
+  nav.append(marker);
+  let active = null;
+  function position(link) {
+    nav.style.setProperty('--left', link.offsetLeft + 'px');
+    nav.style.setProperty('--width', link.offsetWidth + 'px');
+  }
+  function follow(force) {
+    let index = 0;
+    const end = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+    targets.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= 105) index = i;
+    });
+    if (end) {
+      const requested = links.findIndex(a => a.hash === location.hash);
+      index = requested >= index && targets[requested].getBoundingClientRect().top < innerHeight
+        ? requested : links.length - 1;
+    }
+    if (active === links[index] && !force) return;
+    if (active) active.removeAttribute('aria-current');
+    active = links[index];
+    active.setAttribute('aria-current', 'location');
+    position(active);
+    if (bar.scrollWidth > bar.clientWidth) {
+      const x = active.getBoundingClientRect().left - bar.getBoundingClientRect().left;
+      if (x < 10 || x + active.offsetWidth > bar.clientWidth - 10 || index === 0) {
+        bar.scrollTo({ left: index ? bar.scrollLeft + x - (bar.clientWidth - active.offsetWidth) / 2 : 0,
+          behavior: reduced.matches ? 'instant' : 'smooth' });
+      }
+    }
+  }
+  follow(true);
+  window.addEventListener('scroll', () => follow(false), { passive: true });
+  window.addEventListener('resize', () => follow(true));
+  window.addEventListener('hashchange', () => follow(false));
+  links.forEach(link => link.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse' && !window.matchMedia('(pointer: coarse)').matches) position(link);
+  }));
+  nav.addEventListener('pointerleave', () => position(active));
+
+  // Measure actual heights so wrapped news items never get cut off.
+  const more = document.querySelector('.news-more');
+  const updates = document.querySelector('#updates');
+  const extra = Array.from(updates.children).slice(3);
+  if (extra.length) {
+    const timeline = updates.parentElement;
+    timeline.classList.add('is-ready');
+    timeline.removeAttribute('tabindex');
+    timeline.setAttribute('aria-label', 'News timeline');
+    more.hidden = false;
+    extra.forEach(item => { item.hidden = true; });
+    let transition;
+    more.addEventListener('click', () => {
+      const expand = more.getAttribute('aria-expanded') !== 'true';
+      const from = updates.getBoundingClientRect().height;
+      if (transition) { transition.onfinish = null; transition.cancel(); }
+      more.setAttribute('aria-expanded', String(expand));
+      more.querySelector('span').textContent = expand ? 'Show less' : 'Show all';
+      extra.forEach(item => { item.hidden = !expand; });
+      if (reduced.matches || !updates.animate) return;
+      const to = updates.getBoundingClientRect().height;
+      if (!expand) extra.forEach(item => { item.hidden = false; });
+      transition = updates.animate([{height: from+'px'}, {height: to+'px'}],
+        {duration: 410, easing: ease});
+      transition.onfinish = () => {
+        extra.forEach(item => { item.hidden = !expand; });
+        transition = null;
+      };
+    });
+  }
+
   var research = document.getElementById('research');
   if (!research) return;
 
@@ -58,11 +158,23 @@
     if (emptyEl) emptyEl.hidden = shown > 0;
   }
 
+  function refreshList() {
+    apply();
+    const list = research.querySelector('.publication-list');
+    if (!reduced.matches && list.animate) {
+      const reveal = [{ opacity: .3, transform: 'translateY(7px)' }, { opacity: 1, transform: 'none' }];
+      [titleEl, emptyEl.hidden ? list : emptyEl].forEach(element => {
+        element.getAnimations().forEach(a => a.cancel());
+        element.animate(reveal, { duration: 340, easing: ease });
+      });
+    }
+  }
+
   modeButtons.forEach(function (b) {
     b.addEventListener('click', function () {
       mode = b.getAttribute('data-mode');
       topic = '';
-      apply();
+      refreshList();
     });
   });
 
@@ -70,7 +182,7 @@
     b.addEventListener('click', function () {
       var t = b.getAttribute('data-topic');
       topic = (topic === t && t !== '') ? '' : t;
-      apply();
+      refreshList();
     });
   });
 
@@ -94,7 +206,11 @@
       });
     }
 
+    const panel = lightbox.querySelector('.lightbox-figure');
+    let closing = false;
     function show(i) {
+      if (closing) return;
+      const previous = current;
       var list = items();
       if (!list.length) return;
       current = (i + list.length) % list.length;
@@ -110,6 +226,11 @@
       bigVenue.innerHTML = venue ? venue.innerHTML : '';
       bigCount.textContent = (current + 1) + ' / ' + list.length;
       prevBtn.hidden = nextBtn.hidden = list.length < 2;
+      if (previous >= 0 && bigImg.animate && !reduced.matches) {
+        bigImg.getAnimations().forEach(a => a.cancel());
+        bigImg.animate([{ opacity: .25, transform: 'translateX(' + (i > previous ? 18 : -18) + 'px)' },
+          { opacity: 1, transform: 'none' }], { duration: 300, easing: ease });
+      }
     }
 
     function open(trigger) {
@@ -119,10 +240,23 @@
       show(i);
       lightbox.hidden = false;
       document.body.classList.add('lightbox-open');
-      closeBtn.focus();
+      closeBtn.focus({ preventScroll: true });
+      if (!reduced.matches && panel.animate) {
+        panel.animate([{ opacity: .3, transform: 'scale(.92) translateY(12px)' },
+          { opacity: 1, transform: 'none' }], { duration: 360, easing: ease });
+        lightbox.animate([{opacity: 0}, {opacity: 1}], { duration: 230 });
+      }
     }
 
-    function close() {
+    async function close() {
+      if (closing) return;
+      closing = true;
+      if (!reduced.matches && lightbox.animate) {
+        panel.animate([{ transform: 'none' }, { transform: 'scale(.96)' }], { duration: 170 });
+        const fade = lightbox.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170 });
+        await fade.finished.catch(() => {});
+      }
+      closing = false;
       lightbox.hidden = true;
       document.body.classList.remove('lightbox-open');
       bigImg.removeAttribute('src');
@@ -133,6 +267,20 @@
     triggers.forEach(function (t) {
       t.addEventListener('click', function () { open(t); });
     });
+    // Horizontal swipes change figures. Keep vertical scrolling and pinch zoom native.
+    let start;
+    bigImg.addEventListener('touchstart', e => {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    }, { passive: true });
+    bigImg.addEventListener('touchend', e => {
+      if (!start || e.touches.length) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > 1.5 * Math.abs(dy) && items().length > 1) {
+        show(current + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
     closeBtn.addEventListener('click', close);
     prevBtn.addEventListener('click', function () { show(current - 1); });
     nextBtn.addEventListener('click', function () { show(current + 1); });

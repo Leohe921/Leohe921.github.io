@@ -9,11 +9,41 @@
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Guohao He">
 <meta property="og:description" content="Mathematics education psychology, mathematical modeling competency, metacognition, and growth mindset.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/main.js" defer></script>
+<link rel="icon" href="assets/favicon.svg?v=6" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/motion.css">
+<script>
+  if (!location.hash || location.hash === '#top') {
+    document.documentElement.classList.add('entering');
+  }
+</script>
+<script src="assets/main.js?v=6" defer></script>
 </head>
 <body id="top">
+<div class="welcome" aria-hidden="true">
+  <svg viewBox="0 0 542 230" fill="none">
+    <defs>
+      <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="-240" y1="210" x2="550" y2="50">
+        <stop stop-color="#32bece"/>
+        <stop offset=".22" stop-color="#18abc4"/>
+        <stop offset=".44" stop-color="#417ff5"/>
+        <stop offset=".63" stop-color="#905ff3"/>
+        <stop offset=".83" stop-color="#eb6baa"/>
+        <stop offset="1" stop-color="#ff995e"/>
+        <animateTransform attributeName="gradientTransform" type="translate" from="155 0" to="-90 0" dur="2.4s" fill="freeze"/>
+      </linearGradient>
+    </defs>
+    <path pathLength="1" stroke="url(#ink)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"
+      d="M20 150 C65 132 141 42 115 30 C86 16 65 129 49 181
+         C67 132 94 99 111 110 C128 121 90 181 120 181
+         C156 181 223 107 187 107 C151 107 127 191 182 181
+         C245 170 318 31 287 26 C251 20 191 211 265 177
+         C314 155 391 23 359 23 C321 23 263 216 341 175
+         C368 161 391 102 421 106 C381 100 340 199 397 181
+         C436 168 452 104 421 106 C391 109 418 181 516 126"/>
+  </svg>
+</div>
+
 <div class="masthead">
   <div class="masthead__inner">
     <a class="masthead__brand" href="#top">Homepage</a>
@@ -33,12 +63,11 @@
   <section class="profile" id="about">
     <h1>Guohao He</h1>
     <p class="email">
-      <a href="mailto:guohao_he@163.com">guohao_he@163.com</a><span class="contact-item"><span class="contact-separator" aria-hidden="true"> · </span><a href="assets/cv.pdf" target="_blank" rel="noreferrer" aria-label="Curriculum vitae (PDF)">CV</a></span><span class="contact-item"><span class="contact-separator" aria-hidden="true"> · </span><a href="https://www.researchgate.net/profile/Guohao-He-2" target="_blank" rel="noreferrer">ResearchGate</a></span>
+      <a href="mailto:guohao_he@163.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm-1 1 9 7 9-7"/></svg>guohao_he@163.com</a><a href="cv.html" aria-label="View CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 13h8m-8 4h6"/></svg>CV</a><a href="https://www.researchgate.net/profile/Guohao-He-2" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>ResearchGate</a>
     </p>
     <div class="profile-grid">
       <div class="portrait-box">
-        <span class="portrait-hint">Portrait<br>3:4, 741 × 988 px<br><code>assets/portrait.jpg</code></span>
-        <img src="assets/portrait.jpg" alt="Guohao He" width="741" height="988" decoding="async" onerror="this.remove()">
+        <img src="assets/valley.svg" alt="" width="741" height="988" decoding="async">
       </div>
       <div class="bio intro-card">
         <p>I am a Lecturer at the Faculty of Mathematics and Science, <a href="https://www.ctgu.edu.cn/" target="_blank" rel="noreferrer">China Three Gorges University</a>. I received my M.S. in Mathematics Education (with Honors) from <a href="https://www.muc.edu.cn/" target="_blank" rel="noreferrer">Minzu University of China</a> in 2025, where I was advised by Prof. Aoxue Su.</p>
@@ -48,9 +77,11 @@
   </section>
 
   <section id="news">
-    <h2>🔥 News</h2>
+    <h2>🔥 News<button class="news-more" type="button" aria-expanded="false" aria-controls="updates" hidden>
+      <span>Show all</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+    </button></h2>
     <div class="timeline-list news-timeline" tabindex="0" role="region" aria-label="News: scroll to see more">
-      <ul data-news-list>
+      <ul data-news-list id="updates">
         <li><em>2026.07</em> 🎉 Paper “How to evaluate students' mathematical modeling competencies” published in <em>Current Psychology</em>.</li>
         <li><em>2026.07</em> 🎉 Paper “Reciprocal relationships between perceived teachers' moral grandstanding, self-esteem, and rumination” published in <em>Journal of Youth and Adolescence</em>.</li>
         <li><em>2026.04</em> 🎉 Paper “When labels matter more” published in <em>Empirical Studies of the Arts</em>.</li>
@@ -62,7 +93,10 @@
   </section>
 
   <section id="research">
-    <h2 class="research-heading">🔬 Research <span class="research-switch">( <button type="button" data-mode="selected" aria-pressed="true">Show Selected (6)</button> / <button type="button" data-mode="all" aria-pressed="false">Show All by Date (10)</button> )</span></h2>
+    <h2 class="research-heading">🔬 Research <span class="research-switch" role="group" aria-label="Publication view">
+      <button type="button" data-mode="selected" aria-pressed="true">Selected (6)</button>
+      <button type="button" data-mode="all" aria-pressed="false">All by date (10)</button>
+    </span></h2>
     <p class="research-note">For the complete publication list, see my <a href="https://www.researchgate.net/profile/Guohao-He-2" target="_blank" rel="noreferrer">ResearchGate</a> profile. To explore my research by topic, please click the labels below.</p>
     <nav class="topic-filter" aria-label="Filter publications by topic">
       <button type="button" data-topic="modeling" data-label="Mathematical Modeling Competency" style="--topic-color:#ec6540"><span class="topic-dot"></span>Mathematical Modeling Competency</button>
@@ -309,7 +343,7 @@
   <figure class="lightbox-figure">
     <button type="button" class="lightbox-close" aria-label="Close preview">×</button>
     <button type="button" class="lightbox-nav prev" aria-label="Previous figure">‹</button>
-    <img id="lightbox-img" src="" alt="">
+    <img id="lightbox-img" alt="">
     <button type="button" class="lightbox-nav next" aria-label="Next figure">›</button>
     <figcaption class="lightbox-caption">
       <a id="lightbox-title" href="#" target="_blank" rel="noreferrer"></a>

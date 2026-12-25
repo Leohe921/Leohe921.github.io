@@ -5,44 +5,14 @@
 论文列表带首图缩略图、主题筛选、灯箱与轮播组件。
 纯静态站点（HTML + CSS + 原生 JS，无构建步骤），GitHub Pages 可直接从分支根目录发布。
 
-## 设计参数
+## 界面与动效
 
-| 项目 | 取值 |
-| --- | --- |
-| 字体栈 | `"Trebuchet MS", Helvetica, sans-serif`（系统字体，不加载任何网络字体） |
-| 基准字号 / 行高 | `html` 15px，正文 15px / 1.55，颜色 `#494e52` |
-| 配色 | 主青 `#219ebc`、浅青 `#8ecae6`、深青 `#1f7a99`、石板蓝 `#3f5b7a`、深石板 `#2f445c`、浅底 `#f6fafc`、细线 `#f2f3f3` |
-| 页面宽度 | 920px，两侧留白 20px；`section` 间距 36px |
-| 顶栏 | sticky 白底，下边框 `#f2f3f3`，左侧站点名，右侧 7 个锚点导航（窄屏可横向滑动） |
-| 姓名 h1 | 2.05em / 700，居中，`#2f445c`；联系方式行 0.93em 居中，以 ` · ` 分隔 |
-| 头像 + 简介 | 230px 头像列（3:4，圆角 10px，青色投影）+ 渐变引言卡片（左侧 4px 青条，圆角 6px），两列等高，卡片内文字垂直居中 |
-| 区块标题 h2 | flex + 底部 2px 浅青线 + emoji，1.72em / 700，`#2f445c`；h3 1.22em / 700，`#1f7a99` |
-| News / Awards / Teaching | 时间线列表：左 2px `#8ecae6` 竖线、8px `#219ebc` 圆点，日期（`<em>`）加粗非斜体；News 共 6 条，固定高度只显示最新 3 条，其余在列表内向下滚动（断点 820/760/500 各有对应高度） |
-| Research 切换 | 标题行为 `Research ( Show Selected (6) / Show All by Date (10) )`，激活项加粗并下划线 |
-| 主题标签 | 胶囊按钮（圆角 999px），左侧色点；激活时实心主题色 + 白字 |
-| 在研项目 | 展示 2 项，编号卡片（左侧 3px 青条、26px 圆形序号徽章，hover 阴影 + 左条变石板蓝） |
-| Selected Awards | `年份 奖项, 授予机构 (top x%)`，共 10 条 |
-| 论文卡片 | 浅底 `#f6fafc` + 左 3px 青条 + 24px 圆形序号；两列网格 250px + 1fr，间距 18px，padding 14/18/14/46 |
-| 论文首图 | 250px 卡片（16:9 白底、圆角 5px），图片 `object-fit: contain`；hover 上浮 2px + 图片放大 1.05× + 右下角放大镜提示 |
-| 论文标题 | 1.08em / 600，`#3f5b7a`，hover 变深青并加下划线 |
-| 作者 | 0.93em `#5c6f7d`，本人加粗 `#2f445c` |
-| 期刊行 | 胶囊行：期刊名青底白字胶囊 + 分区胶囊（Q1 绿 `#2f9e44` / Q2 深青 `#1f7a99` / Q3 橙 `#e8a33d` / Q4 灰 `#9aa0a6`），不显示卷期页码；获奖论文附绿色 `Top 10 cited article in 2024` 胶囊 |
-| 主题小标签 | 0.8em `#5f6f7a` + 7px 色点，末尾是深青色 DOI 链接 |
-| 页脚 | flex 两端对齐：Last updated（左） / Back to top（右） |
-| 响应式 | 断点 820px / 760px / 500px：论文卡片 205px → 单列，头像居中堆叠，卡片内边距收紧 |
-| 兼容回退 | 关键尺寸写有 `width` + `max-width`、固定高度回退；间距改用 margin（旧内核不支持 flex `gap` / `aspect-ratio` / `min()` 时仍可读） |
-
-## 交互功能
-
-| 功能 | 说明 |
-| --- | --- |
-| 论文首图 | 每篇论文左侧 16:9 缩略图卡片，显示该文 Figure 1 |
-| 悬停交互 | 缩略图上浮 + 图片放大 1.05×，右下角出现放大镜提示 |
-| 图集灯箱 | 点击缩略图打开大图：标题、期刊胶囊行、`n / 总数`；`←` / `→` 切换，`Esc` 或点遮罩关闭；键盘焦点循环并回到触发按钮 |
-| 主题筛选 | 点击主题标签筛选论文列表（显示该主题全部论文），再点一次取消；无结果时显示空态 `No publications under this topic yet.` |
-| 视图切换 | Show Selected (6) / Show All by Date (10)，默认显示 Selected Publications（6 篇） |
-| 在研项目轮播 | `.ongoing-slider[data-slider]` 组件（左右箭头 + 圆点 + 循环），放入 2 张以上配图时自动启用；当前在研项目无配图，以编号卡片显示 |
-| 顶栏锚点 | About / News / Research / Publications / Awards / Service / Teaching，平滑滚动并留出顶栏高度 |
+- 保留原来的 920px 单栏布局、居中姓名、左图右文简介、青色时间线及论文卡片。
+- 首页使用内联 SVG 绘制手写 hello，约 2.5 秒后淡出。点击、滚动、触摸或按键可跳过。直接访问分区锚点或开启系统的“减少动态效果”时自动跳过。
+- 导航背景会滑向当前分区。窄屏可左右滑动顶栏。
+- News 默认显示最新三条，点击 Show all 或 Show less 展开或收起其余消息。
+- 论文视图使用滑动分段按钮。点击主题会筛选全部论文，再点一次取消。点击论文首图可放大查看，支持方向键、手势滑动及 Esc 关闭。
+- 字体、基础布局和色值在 `assets/style.css`，按钮、过渡时间及响应式细节在 `assets/motion.css`。入场文字的形状与渐变在 `index.html` 中的 `.welcome` 内。
 
 ## 目录
 
@@ -50,7 +20,9 @@
 .
 ├── index.html              # 全部内容（单文件）
 ├── assets/
-│   ├── style.css           # 样式
+│   ├── style.css           # 原站基础样式
+│   ├── motion.css          # 交互细节与动画
+│   ├── valley.svg          # 头像位置的山水插画
 │   ├── main.js             # 交互（视图切换 / 主题筛选 / 灯箱 / 轮播）
 │   ├── pubs/               # 10 篇论文的首图
 │   ├── cv.pdf              # 简历 PDF
@@ -119,33 +91,28 @@
 - 期刊行：`<span class="venue-badge">期刊名</span><span class="quartile-tag qN">分区</span>`（分区 `q1`–`q4` 对应绿 / 深青 / 橙 / 灰）
 - 其余：缩略图按钮、标题链接、作者、标签
 
-修改后同步 Research 标题里的 `Show Selected (n) / Show All by Date (m)` 数字。
+修改后同步 Research 标题里的 `Selected (n) / All by date (m)` 数字。
 
 ## 上线
 
-```bash
-cd guohao-he-homepage
-git init -b main
-git add .
-git commit -m "Academic homepage"
-git remote add origin https://github.com/Leohe921/Leohe921.github.io.git
-git push -u origin main
-```
-
-推送后到 **Settings → Pages → Build and deployment → Source** 选
-**Deploy from a branch**，分支选 `main`、目录选 `/ (root)`。约 1 分钟后访问 <https://leohe921.github.io/>。
+把本目录中的静态文件放在 GitHub Pages 所选分支的发布目录中，保留 `.nojekyll`。无需运行构建命令。
 
 ## 头像
 
-页头头像位 230px（3:4）。放一张图到 `assets/portrait.jpg`（建议 741 × 988 px 或更大）即可自动替换占位框。
+压缩包没有附个人照片，原头像位置使用山水插画。要换成照片，可将 3:4 的照片放到 `assets/portrait.jpg`，在 `index.html` 中把 `src="assets/valley.svg" alt=""` 改成 `src="assets/portrait.jpg" alt="Guohao He"`。
 
 ## 更新简历 PDF
 
+点击首页 CV 会在当前标签页打开 `cv.html`，下载按钮使用原始 `assets/cv.pdf`。替换 PDF 后，运行 `python cv/build_preview.py` 同步网页预览（仅生成时需要 PyMuPDF）。将新生成的 `cv.html` 和 `assets/cv-*.svg` 与 PDF 一同发布。如果页数变少，移除多余的旧页 SVG。网站运行时无需 Python。
+
+从 LaTeX 重新生成简历和预览可运行以下命令。
+
 ```bash
+mkdir -p build
 xelatex -interaction=nonstopmode -output-directory=build cv/He_Guohao_CV.tex
 xelatex -interaction=nonstopmode -output-directory=build cv/He_Guohao_CV.tex
 cp build/He_Guohao_CV.pdf assets/cv.pdf
-git add . && git commit -m "Update CV" && git push
+python cv/build_preview.py
 ```
 
 ## 内容说明

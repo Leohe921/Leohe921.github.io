@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#8dcde3"/><stop offset=".38" stop-color="#e4f6fa"/><stop offset=".58" stop-color="#fff1d9"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#ffefd6"/><stop offset=".34" stop-color="#a8dee2"/><stop offset="1" stop-color="#3aa5bd"/>
+    </linearGradient>
+    <linearGradient id="hill" x2="0" y2="1">
+      <stop stop-color="#4093ae"/><stop offset="1" stop-color="#bfe5e8"/>
+    </linearGradient>
+    <linearGradient id="land" x2=".28" y2="1">
+      <stop stop-color="#1b6689"/><stop offset="1" stop-color="#5eb1bc"/>
+    </linearGradient>
+    <linearGradient id="rock" x2="0" y2="1">
+      <stop stop-color="#144568"/><stop offset="1" stop-color="#23809a"/>
+    </linearGradient>
+    <radialGradient id="light"><stop stop-color="#ffebba"/><stop offset="1" stop-color="#ffedc6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h300v400H0z"/>
+  <circle cx="183" cy="131" r="91" fill="url(#light)"/>
+  <circle cx="183" cy="131" r="25" fill="#fffdf1"/>
+  <path fill="#adcfd6" d="M0 180Q60 130 104 160T150 174L174 187Q190 190 217 164T300 135V255H0Z"/>
+  <path fill="#85baca" d="M300 113Q272 102 245 154C227 179 207 169 195 193S144 192 121 219L94 255H300Z"/>
+  <path fill="url(#hill)" d="M0 109C28 107 26 133 54 153S75 151 99 176C125 212 154 194 177 226L248 265H0Z"/>
+  <path fill="url(#water)" d="M0 236H300V400H0Z"/>
+  <path fill="url(#hill)" d="M300 142C262 176 251 154 225 202C209 231 163 215 146 241L114 249L300 253Z"/>
+  <path fill="url(#land)" d="M0 114C40 143 32 204 91 221C127 231 127 248 149 253L189 260L0 268Z"/>
+  <path fill="url(#land)" d="M300 78C263 99 280 177 243 209C218 234 229 242 199 254L144 272L300 277Z"/>
+  <path fill="#e6f8fa" opacity=".53" d="M68 281l116-4-89 6zm66 13 154-5-94 6zm-78 14 88-4-53 6zm40 37 184-10-90 9z"/>
+  <path fill="url(#rock)" d="M0 178C38 189 32 254 84 268L151 286L0 305Z"/>
+  <path fill="url(#rock)" d="M300 198C265 205 281 260 227 275L171 290L300 296Z"/>
+  <path fill="#123c5b" d="M0 265C36 268 44 315 84 326S139 330 185 377L260 400H0Z"/>
+  <path fill="#194c68" d="M300 304Q253 306 239 342T169 400H300Z"/>
+  <path fill="#0f354f" d="M0 301C35 340 47 319 90 363Q110 387 151 400H0Z"/>
+  <g stroke="#295571" stroke-linecap="round" stroke-width="1.7">
+    <path d="M58 87q6-1 10 5 2-6 9-8m6-10q4-1 8 4 2-5 7-6m1 23q5 0 7 4 2-5 6-6"/>
+  </g>
+  <path d="M169 317l22-1-5 4h-13z" fill="#164962"/>
+  <path d="M179 296v19h-9q6-8 9-19m2 4v15h7z" fill="#fffaf0"/>
+  <path d="M168 323l23-1-15 3zm-9 5 25-1-12 2z" fill="#e6f8fa" opacity=".7"/>
+</svg>
